@@ -302,7 +302,7 @@ function GraphViewInner({ items, level, workflows, selectedItem, effectsEnabled,
   }, [setEdges]);
 
   return (
-    <div className="w-full h-full" style={{ minHeight: 400, background: 'transparent' }}>
+    <div className="w-full h-full" style={{ background: 'transparent' }}>
       <ReactFlow
         nodes={nodes}
         edges={edges}

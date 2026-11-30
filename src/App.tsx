@@ -16,6 +16,7 @@ import type { PopupState } from './components/CardPopup';
 import { HudTopBar, HudSidePanel } from './components/HudPanel';
 import { RippleOverlay, CardPoolWrapper } from './components/RippleTransition';
 import { YamlLoader } from './components/YamlLoader';
+import { LegalFooter } from './components/LegalFooter';
 import './index.css';
 
 const GraphView = lazy(() => import('./components/GraphView').then(m => ({ default: m.GraphView })));
@@ -264,6 +265,8 @@ export default function App() {
         <ParticleBackground />
         <div className="grid-bg fixed inset-0 pointer-events-none z-0" />
         <YamlLoader onLoad={handleLoad} />
+        {/* Sits inside the loader's bottom padding, so it adds no height */}
+        <LegalFooter className="absolute inset-x-0 bottom-0 z-10" />
       </main>
     );
   }
@@ -441,6 +444,8 @@ export default function App() {
               </div>
             )}
           </div>
+
+          <LegalFooter className="shrink-0 border-t border-blue-500/10" />
         </div>
 
         {/* Right HUD */}

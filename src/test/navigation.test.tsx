@@ -108,6 +108,30 @@ describe('Navigation', () => {
     expect(screen.getByText('CI Pipeline')).toBeInTheDocument();
   });
 
+  it('shows each legal link exactly once in every view', async () => {
+    const expectLegalLinks = () => {
+      for (const [name, href] of [
+        ['Impressum', 'https://legal.tehwolf.de/impressum'],
+        ['Datenschutz', 'https://legal.tehwolf.de/datenschutz'],
+      ]) {
+        const link = screen.getByRole('link', { name });
+        expect(link).toHaveAttribute('href', href);
+        expect(link).toHaveAttribute('target', '_blank');
+        expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      }
+    };
+    render(<App />);
+    expectLegalLinks(); // loader view
+    await act(async () => { fireEvent.click(screen.getByTestId('load-btn')); });
+    await screen.findByTitle('Graph view');
+    expectLegalLinks(); // graph view
+    await act(async () => { fireEvent.click(screen.getByTitle('Grid view')); });
+    expectLegalLinks(); // grid view
+    await act(async () => { fireEvent.click(screen.getByText('+ LOAD FILES')); });
+    expect(screen.getByTestId('load-btn')).toBeInTheDocument();
+    expectLegalLinks(); // loader overlay adds no duplicates
+  });
+
   it('drills into steps from job level', async () => {
     await renderAndLoad();
     fireEvent.click(screen.getByTitle('Drill into'));
